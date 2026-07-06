@@ -1,0 +1,2 @@
+id,category,sentence_en,sentence_ja,chunk_no,chunk_type,chunk_en,chunk_ja,vocab,vocab_ja,vocab_explanation,grammar_explanation,audio_text_en,audio_text_ja,note
+S001,カテゴリ,英文全体,日本語訳,1,主語,英語チャンク,日本語チャンク,重要語句,日本語訳,語句解説,構造解説,読み上げ英語,読み上げ日本語,メモ

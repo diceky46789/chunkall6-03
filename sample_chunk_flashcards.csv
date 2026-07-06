@@ -1,0 +1,13 @@
+id,category,sentence_en,sentence_ja,chunk_no,chunk_type,chunk_en,chunk_ja,vocab,vocab_ja,vocab_explanation,grammar_explanation,audio_text_en,audio_text_ja,note
+S001,形成外科,I managed to finish the operative note before the next case.,次の手術の前に何とか手術記録を書き終えました。,1,主語,I,私は,,,,I,私は,
+S001,形成外科,I managed to finish the operative note before the next case.,次の手術の前に何とか手術記録を書き終えました。,2,熟語,managed to,何とか〜できた,manage to,何とか〜する,努力して何かを達成した時に使う表現です。,manage to を一つの意味ユニットとして扱います。,managed to,何とか〜できた,
+S001,形成外科,I managed to finish the operative note before the next case.,次の手術の前に何とか手術記録を書き終えました。,3,述語,finish the operative note,手術記録を書き終える,operative note,手術記録,手術後に書く記録です。,finish の目的語が the operative note です。,finish the operative note,手術記録を書き終える,
+S001,形成外科,I managed to finish the operative note before the next case.,次の手術の前に何とか手術記録を書き終えました。,4,時間,before the next case,次の手術の前に,case,症例・手術,手術予定をcaseと表現できます。,before で時間の前置詞句を作ります。,before the next case,次の手術の前に,
+S002,医学英語,The flap can be harvested from the anterolateral thigh.,その皮弁は前外側大腿部から採取できます。,1,主語,The flap,その皮弁,flap,皮弁,形成外科でよく使う基本語です。,主語チャンクです。,The flap,その皮弁,
+S002,医学英語,The flap can be harvested from the anterolateral thigh.,その皮弁は前外側大腿部から採取できます。,2,述語,can be harvested,採取できる,harvest,採取する,皮弁を採取する時によく使います。,助動詞＋受動態を一つの述語チャンクにします。,can be harvested,採取できる,
+S002,医学英語,The flap can be harvested from the anterolateral thigh.,その皮弁は前外側大腿部から採取できます。,3,場所,from the anterolateral thigh,前外側大腿部から,anterolateral thigh,前外側大腿部,ALT flapのdonor siteです。,from で起点を表します。,from the anterolateral thigh,前外側大腿部から,
+S003,学会発表,Although the defect was large, we were able to close the wound with a local flap.,欠損は大きかったですが、局所皮弁で創を閉鎖できました。,1,対比,Although the defect was large,欠損は大きかったですが,although,〜だけれども,対比を表す接続詞です。,although節を文頭の対比チャンクとして扱います。,Although the defect was large,欠損は大きかったですが,
+S003,学会発表,Although the defect was large, we were able to close the wound with a local flap.,欠損は大きかったですが、局所皮弁で創を閉鎖できました。,2,主語,we,私たちは,,,,we,私たちは,
+S003,学会発表,Although the defect was large, we were able to close the wound with a local flap.,欠損は大きかったですが、局所皮弁で創を閉鎖できました。,3,熟語,were able to,〜することができた,be able to,〜できる,canより具体的な達成を表しやすい表現です。,be able toを一つの意味ユニットとして扱います。,were able to,〜することができた,
+S003,学会発表,Although the defect was large, we were able to close the wound with a local flap.,欠損は大きかったですが、局所皮弁で創を閉鎖できました。,4,述語,close the wound,創を閉鎖する,wound,創,創処置でよく使う語です。,close の目的語が the wound です。,close the wound,創を閉鎖する,
+S003,学会発表,Although the defect was large, we were able to close the wound with a local flap.,欠損は大きかったですが、局所皮弁で創を閉鎖できました。,5,手段,with a local flap,局所皮弁で,local flap,局所皮弁,再建方法を表します。,with は手段を表します。,with a local flap,局所皮弁で,

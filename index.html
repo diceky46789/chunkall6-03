@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Chunk Flashcard Pro v6.3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Chunk Flashcard Pro</h1>
+      <p>v6.3 大きなまとまり練習対応</p>
+    </div>
+    <button id="themeBtn" class="ghost-btn">🌙</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-screen="libraryScreen">CSV</button>
+    <button class="tab" data-screen="folderScreen">フォルダ</button>
+    <button class="tab" data-screen="studyScreen">練習</button>
+    <button class="tab" data-screen="audioScreen">音声</button>
+    <button class="tab" data-screen="statsScreen">記録</button>
+    <button class="tab" data-screen="settingsScreen">設定</button>
+  </nav>
+
+  <main>
+    <section id="libraryScreen" class="screen active">
+      <div class="panel">
+        <h2>CSVを追加</h2>
+        <p class="help">CSVを選ぶと端末内に保存されます。追加時に保存先フォルダも選べます。</p>
+        <select id="importFolderSelect"></select>
+        <input id="csvInput" type="file" accept=".csv,text/csv" multiple />
+        <div class="row">
+          <a class="small-link" href="template_chunk_flashcards.csv" download>テンプレートCSV</a>
+          <a class="small-link" href="sample_chunk_flashcards.csv" download>サンプルCSV</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>保存済みCSV</h2>
+        <div class="filters"><select id="libraryFolderFilter"></select><input id="librarySearch" placeholder="CSV名・内容を検索" /></div>
+        <div id="libraryList" class="library-list"></div>
+      </div>
+    </section>
+
+
+    <section id="folderScreen" class="screen">
+      <div class="panel">
+        <h2>フォルダ作成</h2>
+        <p class="help">親フォルダを選ぶと、その中に子フォルダを作れます。</p>
+        <input id="newFolderName" placeholder="例：医学英語 / 形成外科 / 学会発表" />
+        <select id="parentFolderSelect"></select>
+        <button id="addFolderBtn" class="primary-btn">フォルダを作成</button>
+      </div>
+      <div class="panel">
+        <h2>フォルダ一覧</h2>
+        <div id="folderTree"></div>
+      </div>
+    </section>
+
+    <section id="studyScreen" class="screen">
+      <div class="panel compact">
+        <div class="study-top">
+          <select id="deckSelect"></select>
+          <button id="startDeckBtn" class="primary-btn">このCSVで練習</button>
+        </div>
+
+        <div class="filters">
+          <select id="directionSelect">
+            <option value="en-ja">英語 → 日本語</option>
+            <option value="ja-en">日本語 → 英語</option>
+          </select>
+          <select id="unitModeSelect">
+            <option value="chunk">チャンク単位</option>
+            <option value="block2">大きめ：2チャンクずつ</option>
+            <option value="block3">大きめ：3チャンクずつ</option>
+            <option value="half">前半・後半</option>
+            <option value="sentence">文全体</option>
+          </select>
+          <select id="typeFilter"><option value="">全チャンク種類</option></select>
+          <select id="categoryFilter"><option value="">全カテゴリ</option></select>
+          <input id="searchBox" placeholder="検索" />
+        </div>
+
+        <div class="row">
+          <button id="shuffleBtn" class="ghost-btn">ランダム</button>
+          <button id="favoriteOnlyBtn" class="ghost-btn">お気に入り</button>
+          <button id="weakOnlyBtn" class="ghost-btn">苦手だけ</button>
+          <button id="dueOnlyBtn" class="ghost-btn">今日の復習</button>
+          <button id="resetFilterBtn" class="ghost-btn">解除</button>
+        </div>
+      </div>
+
+      <div class="card-area">
+        <div id="card" class="flashcard">
+          <div class="card-meta" id="cardMeta">CSVを選んでください</div>
+          <div class="card-main" id="cardFront">CSVを読み込むとここにカードが表示されます</div>
+          <div class="card-sub" id="cardBack"></div>
+          <div class="card-note" id="cardNote"></div>
+        </div>
+
+        <div class="card-controls">
+          <button id="prevBtn">← 前</button>
+          <button id="flipBtn">めくる</button>
+          <button id="nextBtn">次 →</button>
+        </div>
+
+        <div class="card-controls">
+          <button id="showSentenceBtn">全文表示</button>
+          <button id="speakFrontBtn">表を再生</button>
+          <button id="speakBackBtn">裏を再生</button>
+        </div>
+
+        <div id="sentenceBox" class="sentence-box hidden">
+          <div class="sentence-label">英文全文</div>
+          <div id="fullSentenceEn" class="sentence-en"></div>
+          <div class="sentence-label">日本語全文</div>
+          <div id="fullSentenceJa" class="sentence-ja"></div>
+          <div class="card-controls">
+            <button id="speakSentenceEnBtn">英文全文を再生</button>
+            <button id="speakSentenceJaBtn">日本語全文を再生</button>
+            <button id="hideSentenceBtn">閉じる</button>
+          </div>
+        </div>
+
+        <div class="grade-controls">
+          <button id="againBtn" class="danger-btn">もう一度</button>
+          <button id="hardBtn">難しい</button>
+          <button id="goodBtn" class="primary-btn">覚えた</button>
+          <button id="easyBtn">簡単</button>
+        </div>
+
+        <div class="card-controls">
+          <button id="favBtn">☆ お気に入り</button>
+          <button id="weakBtn">苦手</button>
+          <button id="okBtn">OK</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="audioScreen" class="screen">
+      <div class="panel">
+        <h2>連続再生・スライドショー</h2>
+        <p class="help">現在の練習カードを対象に、自動送りと音声再生を行います。</p>
+
+        <div class="settings-grid">
+          <label>再生パターン
+            <select id="playPattern">
+              <option value="front">表だけ</option>
+              <option value="back">裏だけ</option>
+              <option value="front-back">表 → 裏</option>
+              <option value="back-front">裏 → 表</option>
+              <option value="sentence">英文全文 → 日本語全文</option>
+              <option value="build">チャンク積み上げ</option>
+            </select>
+          </label>
+
+          <label>音声速度
+            <select id="speechRate">
+              <option value="0.6">0.6</option>
+              <option value="0.8">0.8</option>
+              <option value="1" selected>1.0</option>
+              <option value="1.2">1.2</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2.0</option>
+            </select>
+          </label>
+
+          <label>表→裏の待ち時間
+            <select id="betweenDelay">
+              <option value="500">0.5秒</option>
+              <option value="1000" selected>1秒</option>
+              <option value="1500">1.5秒</option>
+              <option value="2000">2秒</option>
+              <option value="3000">3秒</option>
+              <option value="4000">4秒</option>
+              <option value="5000">5秒</option>
+              <option value="6000">6秒</option>
+              <option value="7000">7秒</option>
+              <option value="8000">8秒</option>
+              <option value="9000">9秒</option>
+              <option value="10000">10秒</option>
+            </select>
+          </label>
+
+          <label>カード間隔
+            <select id="cardDelay">
+              <option value="800">0.8秒</option>
+              <option value="1200" selected>1.2秒</option>
+              <option value="2000">2秒</option>
+              <option value="3000">3秒</option>
+              <option value="4000">4秒</option>
+              <option value="5000">5秒</option>
+              <option value="6000">6秒</option>
+              <option value="7000">7秒</option>
+              <option value="8000">8秒</option>
+              <option value="9000">9秒</option>
+              <option value="10000">10秒</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <button id="slideshowStartBtn" class="primary-btn">連続再生開始</button>
+          <button id="slideshowPauseBtn" class="ghost-btn">一時停止</button>
+          <button id="slideshowStopBtn" class="danger-btn">停止</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p id="audioStatus" class="status">停止中</p>
+      </div>
+    </section>
+
+    <section id="statsScreen" class="screen">
+      <div class="panel">
+        <h2>学習記録</h2>
+        <div id="statsSummary" class="stats-grid"></div>
+      </div>
+      <div class="panel">
+        <h2>CSV別進捗</h2>
+        <div id="deckStats"></div>
+      </div>
+      <div class="panel">
+        <h2>最近の学習</h2>
+        <div id="recentLog"></div>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen">
+      <div class="panel">
+        <h2>使い方</h2>
+        <p>1. フォルダタブで親フォルダ・子フォルダを作れます。</p>
+        <p>2. CSVタブで保存先フォルダを選んでCSVを追加します。</p>
+        <p>3. CSVはあとから別フォルダへ移動できます。</p>
+        <p>2. 練習タブでCSVを選び、「このCSVで練習」を押します。</p>
+        <p>3. カードをタップすると裏面と解説が表示されます。</p>
+        <p>4. 「もう一度・難しい・覚えた・簡単」で復習間隔が自動調整されます。</p>
+        <p>5. 音声タブでスライドショー学習ができます。</p>
+      </div>
+      <div class="panel">
+        <h2>データ操作</h2>
+        <div class="row">
+          <button id="exportBtn" class="ghost-btn">保存データを書き出し</button>
+          <label class="small-link file-label">保存データを読み込み<input id="importBackup" type="file" accept=".json,application/json" hidden></label>
+          <button id="clearHistoryBtn" class="danger-btn">履歴だけ削除</button>
+          <button id="clearAllBtn" class="danger-btn">全データ削除</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>PWA</h2>
+        <p class="help">iPhoneではSafariの共有ボタンから「ホーム画面に追加」を選ぶと、アプリのように起動できます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerInfo">Chunk Flashcard Pro v6.3</span>
+  </footer>
+
+
+  <dialog id="moveDialog">
+    <form method="dialog" class="dialog-box">
+      <h2>CSVを移動</h2>
+      <input id="moveDeckId" hidden />
+      <select id="moveFolderSelect"></select>
+      <div class="row">
+        <button id="moveConfirmBtn" class="primary-btn" value="default">移動</button>
+        <button class="ghost-btn" value="cancel">キャンセル</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
